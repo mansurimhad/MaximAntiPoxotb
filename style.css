@@ -1,0 +1,200 @@
+#anti-horny-preload {
+    position: fixed;
+    left: -9999px;
+    top: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    background-image: url('screamer.jpg'), url('bg.jpg');
+}
+
+#anti-horny-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 2147483647;
+    cursor: pointer;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at center,
+        rgba(180, 0, 0, 0.25) 0%,
+        rgba(140, 0, 0, 0.72) 100%
+    );
+    animation: antiHornyFlash 0.35s ease-out;
+}
+
+#anti-horny-overlay.is-screamer-active {
+    background: #000;
+    animation: none;
+}
+
+.anti-horny-screamer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background-color: #000;
+    background-image: url('screamer.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: antiHornyScreamerJolt 0.295s cubic-bezier(0.15, 0.9, 0.3, 1) forwards;
+    user-select: none;
+}
+
+.anti-horny-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.anti-horny-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 52vw;
+    padding: 24px 42px;
+    text-align: center;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: clamp(32px, 5vw, 72px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ff1e1e;
+    background: rgba(10, 0, 0, 0.94);
+    border: 6px double #ff1e1e;
+    outline: 4px dashed #ff3b3b;
+    outline-offset: 10px;
+    border-radius: 0;
+    box-shadow:
+        0 0 45px rgba(255, 0, 0, 0.9),
+        inset 0 0 25px rgba(255, 0, 0, 0.45);
+    text-shadow: 0 0 16px rgba(255, 0, 0, 0.95), 3px 3px 0 #000;
+    animation: antiHornyBlink 0.6s linear infinite;
+    user-select: none;
+}
+
+.anti-horny-side {
+    position: absolute;
+    max-width: 24vw;
+    padding: 6px 12px;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-weight: 900;
+    color: #fff;
+    background: rgba(200, 0, 0, 0.92);
+    border: 2px solid #fff;
+    box-shadow: 4px 4px 0 #000;
+    text-shadow: 2px 2px 0 #000;
+    white-space: nowrap;
+    transform: rotate(var(--rot, 0deg));
+    opacity: 0;
+    animation: antiHornyPop 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+    user-select: none;
+}
+
+@keyframes antiHornyScreamerJolt {
+    0% {
+        transform: scale(1.02) translate(0, 0);
+        filter: contrast(1.25) brightness(1.1);
+    }
+    25% {
+        transform: scale(1.08) translate(-6px, 4px);
+    }
+    50% {
+        transform: scale(1.12) translate(6px, -4px);
+    }
+    75% {
+        transform: scale(1.14) translate(-4px, -3px);
+    }
+    100% {
+        transform: scale(1.16) translate(0, 0);
+        filter: contrast(1.15) brightness(1);
+    }
+}
+
+@keyframes antiHornyFlash {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes antiHornyBlink {
+    0%, 49% {
+        color: #ff1e1e;
+        border-color: #ff1e1e;
+        outline-color: #ff3b3b;
+        box-shadow:
+            0 0 45px rgba(255, 0, 0, 0.95),
+            inset 0 0 25px rgba(255, 0, 0, 0.5);
+    }
+    50%, 100% {
+        color: #4a0000;
+        border-color: #6b0000;
+        outline-color: transparent;
+        box-shadow:
+            0 0 8px rgba(255, 0, 0, 0.2),
+            inset 0 0 4px rgba(255, 0, 0, 0.1);
+    }
+}
+
+@keyframes antiHornyPop {
+    0% {
+        opacity: 0;
+        transform: rotate(var(--rot, 0deg)) scale(0.4);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(var(--rot, 0deg)) scale(1);
+    }
+}
+
+#anti-horny-overlay:not(.is-screamer-active)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url('bg.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    animation: antiHornyBgBlink 0.6s ease-in-out infinite;
+}
+
+.anti-horny-center,
+.anti-horny-side {
+    z-index: 1;
+}
+
+@keyframes antiHornyBgBlink {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .anti-horny-center {
+        max-width: 86vw;
+        width: max-content;
+        padding: 14px 18px;
+        font-size: clamp(22px, 7vw, 36px);
+        letter-spacing: 1px;
+        outline-offset: 6px;
+    }
+
+    .anti-horny-side {
+        max-width: 48vw;
+        white-space: normal;
+        text-align: center;
+        padding: 4px 8px;
+    }
+
+    #anti-horny-overlay:not(.is-screamer-active)::before {
+        background-size: cover;
+    }
+}
